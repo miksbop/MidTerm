@@ -1,0 +1,205 @@
+scoutCount, soldierCount, pyroCount, demoCount, heavyCount = 0, 0, 0, 0, 0
+engiCount, medicCount, sniperCount, spyCount, allClassCount = 0, 0, 0, 0, 0
+print(scoutCount, soldierCount)
+#print class count for each item test
+for desc in in_invJson["descriptions"]:
+    for tag in desc["tags"]: 
+        if tag["category"] == "Class":
+            if tag["internal_name"] == "Scout": 
+                scoutCount += 1
+            elif tag["internal_name"] == "Soldier":
+                soldierCount += 1
+            elif tag["internal_name"] == "Pyro":
+                pyroCount += 1
+            elif tag["internal_name"] == "Demoman":
+                demoCount += 1
+            elif tag["internal_name"] == "Heavy":
+                heavyCount += 1
+            elif tag["internal_name"] == "Engineer":
+                engiCount += 1
+            elif tag["internal_name"] == "Medic":
+                medicCount += 1
+            elif tag["internal_name"] == "Sniper":
+                sniperCount += 1
+            elif tag["internal_name"] == "Spy":
+                spyCount += 1
+        if tag["category"] == "Class":
+
+=============MULTI CLASS============================
+
+classCount = 0
+mercenaries = ["Scout", "Soldier", "Pyro", "Demoman", "Heavy", "Engineer", "Medic", "Sniper", "Spy"]
+scoutCount, soldierCount, pyroCount, demoCount, heavyCount = 0, 0, 0, 0, 0
+engiCount, medicCount, sniperCount, spyCount, allClassCount = 0, 0, 0, 0, 0
+print(scoutCount, soldierCount)
+#print class count for each item test
+for desc in in_invJson["descriptions"]:
+    tempClassCount = []
+    for tag in desc["tags"]:
+        if tag["category"] == "Class": 
+            tempClassCount.append(tag["internal_name"])
+
+    if len(tempClassCount) == 1:
+        if tag["category"] == "Class": 
+        
+        =======================
+        ^- BUG, uses tag after inner loop finishes, causing it
+        to end on a type like "quality" or "type" instead of "Class"
+        this caused an incorrect count.
+
+        All if statements below fail because "internal_name"
+        could return something like "rarity_ancient" because
+        it was searching through each descriptions final tag.
+        Hence a miscount.
+        
+         ==================
+            if tag["internal_name"] == "Scout": 
+                scoutCount += 1
+            elif tag["internal_name"] == "Soldier":
+                soldierCount += 1
+            elif tag["internal_name"] == "Pyro":
+                pyroCount += 1
+            elif tag["internal_name"] == "Demoman":
+                demoCount += 1
+            elif tag["internal_name"] == "Heavy":
+                heavyCount += 1
+            elif tag["internal_name"] == "Engineer":
+                engiCount += 1
+            elif tag["internal_name"] == "Medic":
+                medicCount += 1
+            elif tag["internal_name"] == "Sniper":
+                sniperCount += 1
+            elif tag["internal_name"] == "Spy":
+                spyCount += 1
+    elif len(tempClassCount) > 1:
+        allClassCount +=1
+
+        =====================
+        BUG ^--- It would count an all class item 9 times
+        because it was counting from the inner loop
+        =====================
+
+
+        ========WORKING ITERATION WITH UGLY IF==================
+
+        
+classCount = 0
+mercenaries = ["Scout", "Soldier", "Pyro", "Demoman", "Heavy", "Engineer", "Medic", "Sniper", "Spy"]
+scoutCount, soldierCount, pyroCount, demoCount, heavyCount = 0, 0, 0, 0, 0
+engiCount, medicCount, sniperCount, spyCount, allClassCount = 0, 0, 0, 0, 0
+print(scoutCount, soldierCount)
+#print class count for each item test
+for desc in in_invJson["descriptions"]:
+    tempClassCount = [] #resets list on a per item basis
+    for tag in desc["tags"]:
+        if tag["category"] == "Class":
+            tempClassCount.append(tag["internal_name"])
+
+    if len(tempClassCount) == 1: #no more last tag bug or overcounting multi class
+        if tempClassCount[0] == "Scout":
+            scoutCount += 1
+        elif tempClassCount[0] == "Soldier":
+            soldierCount += 1
+        elif tempClassCount[0] == "Pyro":
+            pyroCount += 1
+        elif tempClassCount[0] == "Demoman":
+            demoCount += 1
+        elif tempClassCount[0] == "Heavy":
+            heavyCount += 1
+        elif tempClassCount[0] == "Engineer":
+            engiCount += 1
+        elif tempClassCount[0] == "Medic":
+            medicCount += 1
+        elif tempClassCount[0] == "Sniper":
+            sniperCount += 1
+        elif tempClassCount[0] == "Spy":
+            spyCount += 1
+
+    elif len(tempClassCount) > 1:
+        allClassCount +=1
+
+
+print(scoutCount, soldierCount, pyroCount, demoCount, heavyCount, engiCount, medicCount, sniperCount, spyCount, allClassCount)
+
+
+
+
+===========================================
+import json
+
+# Load the text file for the inventory to display it. with() statement is used to automatically close an open file
+with open("tf2_inventory.txt", "r") as in_tfile:
+    in_inv = in_tfile.read()
+    #with has an impled __exit()__ method that is working behind the scenes to close
+    #the file at the end of the code block.
+
+# Load the JSON file
+with open("tf2_inventory.json", "r") as in_jfile:
+    in_invJson = json.load(in_jfile)
+
+classCount = 0
+
+allClassCount = 0 #counter for all class, it's not a merce
+mercenaries = {
+    "Scout": 0,
+    "Soldier": 0,
+    "Pyro": 0,
+    "Demoman": 0,
+    "Heavy": 0,
+    "Engineer": 0,
+    "Medic": 0,
+    "Sniper": 0,
+    "Spy": 0,
+}
+
+#print class count for each item test
+for desc in in_invJson["descriptions"]:
+    tempClassCount = [] #resets list on a per item basis
+    for tag in desc["tags"]:
+        if tag["category"] == "Class":
+            tempClassCount.append(tag["internal_name"])
+
+    if len(tempClassCount) == 1: #no more last tag bug or overcounting multi class
+        merc = tempClassCount[0]
+        if merc in mercenaries:
+            mercenaries[merc] +=1
+
+    elif len(tempClassCount) > 1:
+        allClassCount +=1
+
+for merc in mercenaries:
+    print(merc, mercenaries[merc])
+    
+
+print("All Class ", allClassCount)
+#trial/error code
+#print(in_invJson["descriptions"][0]["tags"])
+#print(in_invJson['assets'])
+#search through 
+#print(in_inv)
+
+
+=====WORKING BUT DOESNT ACCOUNT FOR COUNTING ITEM SEVERAL TIMES======
+
+
+for desc in in_invJson["descriptions"]:
+    tempClassCount = [] #resets list on a per item basis
+    for tag in desc["tags"]:
+        if tag["category"] == "Class":
+            tempClassCount.append(tag["internal_name"])
+
+    if len(tempClassCount) == 1: #no more last tag bug or overcounting multi class
+        merc = tempClassCount[0]
+        if merc in mercenaries:
+            mercenaries[merc] +=1
+
+    elif len(tempClassCount) > 1:
+        allClassCount +=1
+
+    else:
+        uncount += 1
+for merc in mercenaries:
+    print(f"{merc} {mercenaries[merc]}")
+    
+print(f"Misc {uncount}")
+print(f"All Class {allClassCount}")
