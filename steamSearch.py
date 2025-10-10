@@ -3,7 +3,7 @@ import json
 import inventoryPlay #import custom module
 
 #====GOAL: Save steam inv to file=====
-# Function to fetch a Steam inventory using only Python's standard libraries
+# Function to fetch a Steam inventory using only Python's standard libraries, used AI for assistance with api query/save to log.
 def fetch_inventory_no_libs(steamid64, appid, contextid, lang="english", count=1000):
     """
     Fetches a public Steam inventory without using external libraries.
