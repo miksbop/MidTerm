@@ -90,6 +90,7 @@ if __name__ == "__main__":
     if printAgain == ("y"):
         steam_name = input("Enter your steamID64")
         steamid64 = str(steam_name)  #GOAL: Allow searching any users tf2 steam inventory, with the stiuplation that it requires them to know their steamid64
+        #Use https://steamid.io/ to find steamid64
         appid = 440     # AppID for Team Fortress 2
         contextid = 2   # Inventory context (usually 2 for TF2)
 
