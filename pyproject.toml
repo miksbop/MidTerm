@@ -1,0 +1,41 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "tf2scraper"
+version = "1.0.0"
+authors = [
+  { name = "Michael P" }
+]
+description = "A TF2 Inventory Scraper & GUI Viewer built in PyQt6"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+
+dependencies = [
+  "PyQt6",
+  "requests"
+]
+
+# Allow running: python -m tf2scraper.gui
+[project.scripts]
+tf2scraper = "tf2scraper.gui:main"
+
+# ===== RESOURCE PACKAGING =====
+
+[tool.hatch.build.targets.wheel]
+packages = ["tf2scraper"]
+
+[tool.hatch.build]
+include = [
+    "src/tf2scraper/*.py",
+
+    # icons
+    "src/tf2scraper/class_icons/*.png",
+    "src/tf2scraper/class_icons/*.gif",
+
+    # music
+    "src/tf2scraper/music/*.mp3",
+    "src/tf2scraper/music/*.wav",
+]
